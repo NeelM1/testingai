@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import { MidnightBackground } from '@/components/MidnightBackground';
 import { BulletFollower } from '@/components/BulletFollower';
+import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import { FeatureShowcase } from '@/components/FeatureShowcase';
 import { KineticDiagram } from '@/components/KineticDiagram';
@@ -18,21 +19,22 @@ export default function Home() {
 
       <MidnightBackground />
       <BulletFollower />
+      <Header />
 
       <main className="relative z-10">
         <div id="hero" className="relative">
           <Hero />
         </div>
 
-        <div id="about" className="relative">
+        <div id="systems" className="relative">
           <FeatureShowcase />
         </div>
 
-        <div id="diagram" className="relative">
+        <div id="technology" className="relative">
           <KineticDiagram />
         </div>
 
-        <div id="usecases" className="relative">
+        <div id="deployment" className="relative">
           <UseCases />
         </div>
 
