@@ -43,6 +43,9 @@ export default {
         'rotate-slow': 'rotate 8s linear infinite',
         trail: 'trail 1s ease-out forwards',
       },
+      backgroundImage: {
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+      },
     },
   },
   plugins: [],
