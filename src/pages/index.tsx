@@ -1,6 +1,8 @@
 import Head from 'next/head';
+import { useState, useEffect } from 'react';
 import { MidnightBackground } from '@/components/MidnightBackground';
 import { BulletFollower } from '@/components/BulletFollower';
+import { GunStartup } from '@/components/GunStartup';
 import { Hero } from '@/components/Hero';
 import { FeatureShowcase } from '@/components/FeatureShowcase';
 import { KineticDiagram } from '@/components/KineticDiagram';
@@ -8,6 +10,17 @@ import { UseCases } from '@/components/UseCases';
 import { Footer } from '@/components/Footer';
 
 export default function Home() {
+  const [showStartup, setShowStartup] = useState(true);
+
+  useEffect(() => {
+    // Show startup animation for 10 seconds, then hide it
+    const timer = setTimeout(() => {
+      setShowStartup(false);
+    }, 10000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <>
       <Head>
@@ -17,6 +30,7 @@ export default function Home() {
       </Head>
 
       <MidnightBackground />
+      {showStartup && <GunStartup />}
       <BulletFollower />
 
       <main className="relative z-10">

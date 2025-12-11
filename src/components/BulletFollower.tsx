@@ -47,24 +47,43 @@ export const BulletFollower = () => {
       </motion.div>
 
       <motion.div
-        className="fixed w-16 h-8 pointer-events-none"
+        className="fixed w-20 h-6 pointer-events-none"
         style={{
           left: bulletX,
           top: bulletY,
-          x: -32,
-          y: -16,
+          x: -40,
+          y: -12,
           rotate: rotation,
         }}
       >
+        {/* Bullet Glow */}
         <div className="absolute inset-0 rounded-full bg-gradient-radial from-amber-500 to-transparent opacity-40 blur-lg" />
 
-        <div className="absolute inset-1 rounded-full bg-gradient-to-b from-gray-100 via-gray-300 to-gray-400 shadow-lg" />
+        {/* Bullet Body - Actual bullet shape */}
+        <div className="absolute inset-0">
+          {/* Bullet casing */}
+          <div className="absolute left-0 top-0 h-full w-3/5 bg-gradient-to-r from-yellow-600 via-yellow-400 to-yellow-500 rounded-l-full shadow-lg">
+            <div className="absolute inset-0 rounded-l-full bg-gradient-to-b from-yellow-300 via-yellow-400 to-yellow-600" />
+            {/* Casing detail line */}
+            <div className="absolute right-1 top-1 bottom-1 w-0.5 bg-yellow-600 opacity-60" />
+          </div>
+          
+          {/* Bullet tip */}
+          <div className="absolute right-0 top-0 h-full w-2/5 bg-gradient-to-r from-gray-200 via-gray-400 to-gray-600 rounded-r-full">
+            <div className="absolute inset-0 bg-gradient-to-b from-gray-100 via-gray-300 to-gray-500 rounded-r-full" />
+            {/* Bullet point */}
+            <div className="absolute right-1 top-1/2 transform -translate-y-1/2 w-1 h-2 bg-gray-700 rounded-full" />
+          </div>
+        </div>
 
-        <div className="absolute inset-3 rounded-full bg-gradient-to-br from-amber-300 to-amber-600 blur-sm" />
+        {/* Bullet highlight */}
+        <div className="absolute top-1 left-3 w-4 h-1 rounded-full bg-white opacity-70" />
 
-        <div className="absolute top-2 left-3 w-3 h-1 rounded-full bg-white opacity-70" />
+        {/* Rim detail */}
+        <div className="absolute left-1 top-0.5 bottom-0.5 w-0.5 bg-yellow-600 rounded-full opacity-40" />
 
-        <div className="absolute inset-0 rounded-full border-2 border-amber-400 opacity-20" />
+        {/* Energy trail along bullet */}
+        <div className="absolute left-0 top-0 h-full w-full bg-gradient-to-r from-amber-400/20 via-amber-500/40 to-transparent blur-sm" />
       </motion.div>
 
       <motion.div
